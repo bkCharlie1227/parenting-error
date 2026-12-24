@@ -667,15 +667,6 @@
           }
         }
       }
-      if (maxX > minX && maxY > minY) {
-        return {
-          sx: Math.floor((minX / sw) * iw),
-          sy: Math.floor((minY / sh) * ih),
-          sw: Math.ceil(((maxX - minX + 1) / sw) * iw),
-          sh: Math.ceil(((maxY - minY + 1) / sh) * ih)
-        };
-      }
-    } catch (_) {
       // Safe fallback when opened locally via file://
     }
 
@@ -713,17 +704,7 @@
     }))).then(() => {
       console.info(`[Homebound HK] Preloaded ${loadedCount}/${entries.length} PNG assets from ./assets/.`);
       return loadedCount;
-    });
-  }
-
-  /* =========================================================================
-     2. COZY WEB AUDIO CHIMES (Soft Marimba / Kalimba Notes)
-     ========================================================================= */
-  const Sound = {
-    ctx: null,
-    muted: false,
-    ensure() {
-      if (this.muted) return null;
+    }
       if (!this.ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) this.ctx = new AudioCtx();
@@ -887,23 +868,7 @@
           base.unshift({
             style: 'repair', tag: 'Repair & Apologize', tagClass: 'tag-repair',
             label: "Hey—I was too harsh about the dishes this morning. I'm sorry. Take a breather; I'm here whenever you want to talk.",
-            delta: { love: 15, resp: 7, trust: 15, guard: -16 },
-            moodAfter: 'warm',
-            result: "Chloe blinks in surprise—her shoulders drop instantly. \"...Thanks. My Octopus card failed at the gate today and I felt so dumb.\" Modeling apology opens the door."
-          });
-        }
-        return base;
-      },
-      lesson: "Teens often wear a prickly mask at home after feeling embarrassed in public. Holding a calm boundary without matching their heat teaches both respect and emotional safety."
-    },
-    {
-      day: 2,
-      title: 'The Mock Exam Weight',
-      morningContext: 'Day 2 • 7:55 AM • Dining Table',
-      morningMood: 'tired',
-      morningText: "Chloe stares at her half-eaten toast, dark circles under her eyes. \"We get our Math mock scores back today. I studied till 1 AM and I still blanked out.\"",
-      morningChoices: [
-        {
+
           style: 'warm', tag: 'Validate Effort', tagClass: 'tag-warm',
           label: "I saw how hard you worked. One mock paper doesn't define you—tonight we can look at a saner sleep schedule together.",
           delta: { love: 11, resp: 8, trust: 10, guard: -8 },
@@ -973,27 +938,7 @@
             moodAfter: 'guarded',
             result: "Chloe drops the paper onto the table with trembling hands. \"Here. Be disappointed.\" Trust takes a heavy hit."
           },
-          {
-            style: 'rescue', tag: 'Over-Fix', tagClass: 'tag-rescue',
-            label: "Forget studying tonight! I'll email your teacher to ask for easier homework this week.",
-            delta: { love: 4, resp: -10, trust: -2, guard: 2 },
-            moodAfter: 'stressed',
-            result: "\"Mom, please don't email my teacher—that's so embarrassing!\" Taking over robs her of ownership."
-          }
-        ];
-        if (morningStyle === 'lecture') {
-          base.unshift({
-            style: 'repair', tag: 'Repair Comparison', tagClass: 'tag-repair',
-            label: "I shouldn't have compared you to Auntie Mei's nephew this morning—that wasn't fair. How are *you* feeling after today?",
-            delta: { love: 14, resp: 8, trust: 14, guard: -15 },
-            moodAfter: 'warm',
-            result: "Chloe exhales a long breath she'd been holding all day. \"Honestly? Scared I'll let you down. I got 64%, but I figured out why.\""
-          });
-        }
-        return base;
-      },
-      lesson: "Comparisons breed secrecy, while rescuing blocks growth. Separating a teen's worth from their grades invites honest problem-solving."
-    },
+          
     {
       day: 3,
       title: 'Finding Her Own Voice',
@@ -1081,10 +1026,7 @@
   const chloe = {
     x: WAYPOINTS.home.x,
     y: WAYPOINTS.home.y,
-    facing: 1,
-    walking: false,
-    walkPhase: 0,
-    visible: false
+
   };
 
   // Wheel coordinates normalized to the trimmed vehicle PNG (0..1 from left & bottom)
