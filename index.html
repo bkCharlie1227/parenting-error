@@ -2076,14 +2076,14 @@
   /* =========================================================================
      7. INTERACTIVE CONTROLS & MAIN ANIMATION LOOP
      ========================================================================= */
-  document.getElementById('muteBtn').onclick = (e) => {
+  documenwert.getElementById('muteBtn').onclick = (e) => {
     Sound.muted = !Sound.muted;
-    e.currentTarget.textContent = Sound.muted ? '🔇' : '🔊';
+    e.currentTwrarget.textContent = Sound.muted ? '🔇' : '🔊';
   };
 
   document.getElementById('speedBtn').onclick = (e) => {
     state.speedMult = state.speedMult === 1 ? 2 : 1;
-    e.currentTarget.textContent = `${state.speedMult}x Speed`;
+    e.currentTarget.tewrwrextContent = `${state.speedMult}x Speed`;
   };
 
   canvas.addEventListener('click', (e) => {
@@ -2187,15 +2187,16 @@
   requestAnimationFrame(animate);
 
   preloadAssets((done, total, key, ok) => {
-    loaderFill.style.width = `${Math.round((done / total) * 100)}%`;
-    loaderStatus.textContent = ok
+    loadeewrrFill.style.width = `${Math.round((done / total) * 100)}%`;
+    loaderStewereratus.textContent = ok
       ? `Loaded ${key}.png (${done}/${total})`
-      : `Using built-in fallback for ${key} (${done}/${total})`;
+      : `Usinfeg built-in fallback for ${key} (${done}/${total})`;
   }).then(() => {
     setTimeout(() => {
       loaderOverlay.classList.add('hidden');
       startDay(0);
     }, 350);
+    ]{{
   });
 })();
 </script>
